@@ -1,0 +1,28 @@
+Entry point: notebooks/01_separate_seirv_wn_vs_seirv.ipynb
+
+This version restarts from SEIRV-WN_original_before_full_equations_20260822:
+
+1. The original alpha=0.238*7, gamma=0.100*7, and all network/training/loss parameters are unchanged;
+2. The ODE-SIR and ODE-SEIR code, equations, and parameters are completely unchanged;
+3. Only Lambda, mu_S, mu_E, mu_I, mu_R, and mu_V are added to the two PINNs;
+4. Formal SEIRV-WN training continues to use LODES and regional m_i(t), with m_i(t) shared
+   across the S/E/I/R/V five compartments within each region;
+5. The new weak S/E/R priors are generated from the complete local equations, and migration is explicitly not used during generation;
+6. I retains the original MA(4) proxy, V retains the original observed data, and test weeks do not enter the training loss.
+
+Sources and weekly conversions for fixed parameters: parameter_sources.csv
+Complete equations: seirv_wn_pinn/MODEL_SPEC.md and seirv_pinn/MODEL_SPEC.md
+
+Formal run: keep WN_QUICK=False and SEIRV_QUICK=False in the Notebook.
+Pipeline check: temporarily set them to True if needed.
+
+Main outputs:
+
+- weekly_outputs.csv: direct PINN outputs for all weeks;
+- metrics_training_and_forecast.csv: unified training/forecast NRMSE, MAPE, and other metrics;
+- regions/DE, regions/DC ... regions/WV: separate PNG/PDF files for each region;
+- SEIRV-WN migration_weekly.csv: actual migration contributions for the five compartments.
+
+Figure labels, font sizes, and colors can be modified at the top of the two reporting.py files;
+the Notebook's four-model figures can be modified in PLOT_CONFIG in the final plotting cell. The standalone beta/m figures
+have grids and the yellow formula-beta line disabled, and the main figures do not display region titles.
